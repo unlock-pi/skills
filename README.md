@@ -22,3 +22,12 @@ skills/
 - Use model-invoked skills only for discipline the agent should discover automatically. Use explicit-only skills when you want to choose when the workflow's higher-level judgement begins; `better-readmes` is explicit-only.
 
 This structure takes the useful organizational idea from Matt Pocock's skills—small, composable, category-grouped workflows—while using the current portable Codex plugin layout.
+
+
+## Things we're chasing to solve:
+
+1. How do you stop mindless code from entering your code, and more importantly, make the dev understand what he's doing
+2. How are features built in high-tech companies (is it design first, or grill, who decides, how do we give the dev the ability to add new files, while keeping the whole team in sync with what he's doing)
+3. Should designers make the designs manually, or just ai to make the first copy and from there, should they just tweak the micro details, is this how it works?
+4. should pr's be merged by AI using skills (matt-pocock/pr-skills) or should a real person do it (and should it be a devops guy or some who knows the tech, becz, a lot of times, the DevOps guy might not know the thing itself)
+5. 
