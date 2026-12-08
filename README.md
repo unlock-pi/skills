@@ -30,4 +30,7 @@ This structure takes the useful organizational idea from Matt Pocock's skills—
 2. How are features built in high-tech companies (is it design first, or grill, who decides, how do we give the dev the ability to add new files, while keeping the whole team in sync with what he's doing)
 3. Should designers make the designs manually, or just ai to make the first copy and from there, should they just tweak the micro details, is this how it works?
 4. should pr's be merged by AI using skills (matt-pocock/pr-skills) or should a real person do it (and should it be a devops guy or some who knows the tech, becz, a lot of times, the DevOps guy might not know the thing itself)
-5. 
+5. wtf, how do i stop people from making codechanges in the whole codebase itself, like their coding agent will randomly make changes in some packages and so on, that it directly affects the code that is not in their scope
+6. how do we test system prompts, whether they got better or have we overwritten them (just for the sake of writting)
+
+  
