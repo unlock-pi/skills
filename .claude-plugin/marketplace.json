@@ -8,7 +8,7 @@
     {
       "name": "unlockpi-skills",
       "source": "./",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "description": "UnlockPi's agent skills for engineering: the police checkpoint for the delivery pipeline, and focused READMEs.",
       "category": "engineering",
       "keywords": [
