@@ -1,0 +1,12 @@
+{
+  "name": "unlockpi-skills",
+  "version": "0.1.0",
+  "description": "Internal, reusable agent workflows for UnlockPi engineering.",
+  "author": {
+    "name": "UnlockPi"
+  },
+  "skills": [
+    "./skills/documentation/better-readmes",
+    "./skills/frontend/better-dashboards"
+  ]
+}
