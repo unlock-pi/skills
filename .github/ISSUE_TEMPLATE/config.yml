@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Is my request in scope?
+    url: https://github.com/unlock-pi/skills/blob/main/SCOPE.md
+    about: The bar every change must clear, and the requests this repo has already decided not to take.

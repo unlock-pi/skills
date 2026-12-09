@@ -1,6 +1,7 @@
 ---
 name: better-readmes
 description: "Create a focused, context-aware README."
+disable-model-invocation: true
 ---
 
 # Better READMEs

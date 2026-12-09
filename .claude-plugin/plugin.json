@@ -1,0 +1,19 @@
+{
+  "name": "unlockpi-skills",
+  "version": "0.1.0",
+  "description": "UnlockPi's agent skills for engineering: the police checkpoint for the delivery pipeline, and focused READMEs.",
+  "author": {
+    "name": "UnlockPi"
+  },
+  "repository": "https://github.com/unlock-pi/skills",
+  "keywords": [
+    "engineering",
+    "skills",
+    "pipeline",
+    "police"
+  ],
+  "skills": [
+    "./skills/engineering/police",
+    "./skills/engineering/better-readmes"
+  ]
+}

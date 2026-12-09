@@ -1,28 +1,64 @@
-# UnlockPi Internal Skills
+# UnlockPi Skills
 
-This repository packages internal agent workflows as one portable plugin. The first skill is `better-readmes`.
+The agent skills UnlockPi engineers use every day, so every code change follows one pipeline, whatever harness you work in.
 
-## Layout
+Most of the process is Matt Pocock's [skills](https://github.com/mattpocock/skills) (grilling, spec, tickets, implement, code review). This repo adds what is ours: `police`, the checkpoint that keeps work on that pipeline, and the skills we write along the way.
+
+## Installation
+
+### Access
+
+`unlock-pi/skills` is for UnlockPi's internal use. While the repo is private, every install route reads it through your GitHub sign-in: run `gh auth login`, then `gh auth setup-git` so `git` uses the same sign-in. `police` needs `gh` signed in either way.
+
+### Install
+
+Pick one route per agent: installing both gives you every skill twice.
+
+**Claude Code (updates with `/plugin update`)**
 
 ```text
-plugin.json                         Plugin identity
-.agents/plugins/marketplace.json   Local development marketplace entry
-skills/
-  documentation/
-    better-readmes/
-      SKILL.md                      Agent instructions and invocation metadata
-      agents/openai.yaml            Optional UI metadata
+/plugin marketplace add unlock-pi/skills
+/plugin install unlockpi-skills@unlockpi
 ```
 
-## Conventions
+**Any agent, or editable files pinned per project (`skills` CLI)**
 
-- Put each skill in `skills/<category>/<skill-name>/`.
-- Keep `SKILL.md` focused on the outcome, process, and completion criteria.
-- Add `references/`, `scripts/`, or `assets/` only when a skill has a concrete need for them.
-- Use model-invoked skills only for discipline the agent should discover automatically. Use explicit-only skills when you want to choose when the workflow's higher-level judgement begins; `better-readmes` is explicit-only.
+```bash
+npx skills@latest add unlock-pi/skills                      # choose skills and agents
+npx skills@latest add unlock-pi/skills --skill police       # one skill
+```
 
-This structure takes the useful organizational idea from Matt Pocock's skills—small, composable, category-grouped workflows—while using the current portable Codex plugin layout.
+The CLI records what it installed in `skills-lock.json`; commit it, and teammates restore the same versions with `npx skills install`. Update with `npx skills@latest update`.
 
+**A skill from `in-progress/`**: the plugin leaves drafts out; install one by name with the `skills` CLI (`--skill <name>`).
+
+### Then
+
+Start a fresh session so the agent loads the skills.
+
+## Skills
+
+### Model-invoked
+
+The agent reaches for these on its own; you can also type them.
+
+- **[police](./skills/engineering/police/SKILL.md)**: The checkpoint before any code change. Reads the issue's place in the UnlockPi pipeline from GitHub, then waves the work through or hands over the next step. [Docs](./docs/engineering/police.md)
+
+### User-invoked
+
+Reachable only when you type them.
+
+- **[better-readmes](./skills/engineering/better-readmes/SKILL.md)**: Write a focused README that fits its place in the repo's document hierarchy. [Docs](./docs/engineering/better-readmes.md)
+
+Drafts live in [`skills/in-progress/`](./skills/in-progress/README.md), outside the plugin.
+
+## The pipeline
+
+Feature: a proposal you write yourself, then grilling, spec, tickets, one ticket per fresh session, and review, with an approval at each gate. Bug and small change: an issue, then the work. `police` holds the map in [`PIPELINE.md`](./skills/engineering/police/PIPELINE.md); the words it uses are in [`GLOSSARY.md`](./GLOSSARY.md).
+
+## Working on these skills
+
+See [`CONTRIBUTING.md`](./CONTRIBUTING.md). The rules for the repo's shape are in [`AGENTS.md`](./AGENTS.md), and the bar for a change is in [`SCOPE.md`](./SCOPE.md).
 
 ## Things we're chasing to solve:
 

@@ -1,0 +1,27 @@
+{
+  "name": "unlockpi-skills",
+  "version": "0.1.0",
+  "private": true,
+  "description": "UnlockPi's agent skills for engineering",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/unlock-pi/skills"
+  },
+  "scripts": {
+    "changeset": "changeset",
+    "version": "changeset version && node scripts/sync-plugin-version.mjs",
+    "check-plugin-version": "node scripts/sync-plugin-version.mjs --check",
+    "check-frontmatter": "node scripts/check-frontmatter.mjs",
+    "test": "node --test \"skills/**/*.test.mjs\"",
+    "check": "npm run check-frontmatter && npm run check-plugin-version && npm test",
+    "link-skills": "node scripts/link-skills.mjs"
+  },
+  "devDependencies": {
+    "@changesets/changelog-github": "^0.7.0",
+    "@changesets/cli": "^2.30.0",
+    "yaml": "^2.9.1"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

@@ -1,0 +1,29 @@
+name: Idea or feedback
+description: A change to an existing skill or to the pipeline, backed by something that happened in a real session.
+labels: [enhancement]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Ideas are judged against [SCOPE.md](https://github.com/unlock-pi/skills/blob/main/SCOPE.md): they start from an observed failure. Describe the problem; the fix is designed in review.
+  - type: input
+    id: skill
+    attributes:
+      label: Skill
+      description: Which skill, or "pipeline" for a change to the process `police` enforces.
+    validations:
+      required: true
+  - type: textarea
+    id: observed
+    attributes:
+      label: What happened
+      description: The session that showed the problem. What you ran, what the skill did.
+    validations:
+      required: true
+  - type: textarea
+    id: wanted
+    attributes:
+      label: What would have helped
+      description: The behaviour you wanted, in a sentence or two.
+    validations:
+      required: true

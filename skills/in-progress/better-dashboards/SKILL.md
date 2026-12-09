@@ -1,3 +1,8 @@
+---
+name: better-dashboards
+description: "Build clean, accessible dashboards with coss ui and shadcn/ui."
+---
+
 this skill is mostly for coss ui and shadcn ui for complement ing and making some of the best dashboards like cloudflare, Cal.com, dub.co
 
 we'll mostly focus on 
@@ -16,7 +21,7 @@ we'll mostly focus on
 
 ## writing better code for readability
 
-1. don't abstract everything /referances/writing-better-code-for-readability.md
+1. don't abstract everything references/writing-better-code-for-readability.md
 2. use semantic HTML and ARIA roles
 3. handle loading states gracefully
 4. implement proper error boundaries, basically every feedback should be shown gracefully for the end user and a good log needs to written for dev, no production (not exactly everytime, but making sure it should leak our code implmentations or sensitive info)
