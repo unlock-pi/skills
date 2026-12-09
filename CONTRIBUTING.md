@@ -25,7 +25,7 @@ Agents are welcome to help, but you post the issue, so you own it:
 2. Run `npm run link-skills` once: your harness now loads every skill straight from this clone.
 3. Edit the skill with the `writing-for-agents` skill loaded.
 4. Test in a **fresh** session in a real project: the prompts it should fire on, and the ones it shouldn't.
-5. Run `npm run check`, add a changeset with `npx changeset`, and open a PR to `main`.
+5. Run `npm run check` and open a PR to `main`.
 
 ## Adding a skill
 
