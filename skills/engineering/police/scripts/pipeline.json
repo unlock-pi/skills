@@ -1,0 +1,26 @@
+{
+  "baseBranch": "dev",
+  "approvers": [],
+  "allowSelfApproval": false,
+  "labels": {
+    "proposal": "stage:proposal",
+    "bug": "bug",
+    "chore": "chore",
+    "proposalApproved": "proposal:approved",
+    "grillingDone": "grilling:done",
+    "specApproved": "spec:approved",
+    "ticketsApproved": "tickets:approved"
+  },
+  "lightRouteRequires": [],
+  "forms": {
+    "feature": "proposal.yml",
+    "bug": "bug.yml",
+    "chore": "chore.yml"
+  },
+  "branchPrefix": {
+    "feature": "feat",
+    "bug": "fix",
+    "chore": "chore"
+  },
+  "branchKeyPrefix": "UP"
+}

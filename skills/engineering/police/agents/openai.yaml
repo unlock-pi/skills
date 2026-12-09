@@ -1,0 +1,3 @@
+interface:
+  display_name: "Police"
+  short_description: "Checkpoint every code change against the UnlockPi pipeline"

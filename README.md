@@ -1,80 +1,64 @@
-# UnlockPi Internal Skills
+# UnlockPi Skills
 
-Agent skills for UnlockPi engineering, installable into any project. They work in Claude Code, Codex and other agents that read `SKILL.md`.
+The agent skills UnlockPi engineers use every day, so every code change follows one pipeline, whatever harness you work in.
 
-| Skill | Category | What it does |
-|---|---|---|
-| `better-readmes` | documentation | Writes a focused README that fits the repo's doc hierarchy. Explicit only: type `/better-readmes`. |
-| `better-dashboards` | frontend | Guides dashboard UI built with coss ui and shadcn/ui. |
+Most of the process is Matt Pocock's [skills](https://github.com/mattpocock/skills) (grilling, spec, tickets, implement, code review). This repo adds what is ours: `police`, the checkpoint that keeps work on that pipeline, and the skills we write along the way.
 
-## Install into a project
+## Installation
 
-**Any agent, via the `skills` CLI (recommended).** This is what `app.unlockpi.ai-webapp` uses. It records the installed version in `skills-lock.json` so the whole team gets the same copy.
+### Access
 
-```sh
-npx skills add unlock-pi/skills                          # pick skills interactively
-npx skills add unlock-pi/skills --skill better-readmes   # one skill
-npx skills add unlock-pi/skills --list                   # see what's available
-```
+`unlock-pi/skills` is for UnlockPi's internal use. While the repo is private, every install route reads it through your GitHub sign-in: run `gh auth login`, then `gh auth setup-git` so `git` uses the same sign-in. `police` needs `gh` signed in either way.
 
-Teammates restore the pinned skills with `npx skills install`.
+### Install
 
-**Claude Code, as a plugin.** This installs all skills together, namespaced as `unlockpi-skills:<skill>`.
+Pick one route per agent: installing both gives you every skill twice.
+
+**Claude Code (updates with `/plugin update`)**
 
 ```text
 /plugin marketplace add unlock-pi/skills
 /plugin install unlockpi-skills@unlockpi
 ```
 
-Start a fresh session after installing so the agent picks the skills up.
+**Any agent, or editable files pinned per project (`skills` CLI)**
 
-## Layout
-
-```text
-skills/
-  <category>/
-    <skill-name>/
-      SKILL.md              Instructions plus frontmatter (name, description)
-      references/           Optional: detail the skill loads only when needed
-      scripts/              Optional: deterministic helpers the skill runs
-      agents/openai.yaml    Optional: Codex UI metadata
-.claude-plugin/
-  plugin.json               Claude Code plugin: lists every skill path
-  marketplace.json          Claude Code marketplace: lets /plugin install find it
-plugin.json                 Codex plugin identity
-.agents/plugins/            Codex marketplace entry
+```bash
+npx skills@latest add unlock-pi/skills                      # choose skills and agents
+npx skills@latest add unlock-pi/skills --skill police       # one skill
 ```
 
-The `skills` CLI finds skills by scanning for `SKILL.md`, so it needs no manifest.
+The CLI records what it installed in `skills-lock.json`; commit it, and teammates restore the same versions with `npx skills install`. Update with `npx skills@latest update`.
 
-## Work on a skill locally
+**A skill from `in-progress/`**: the plugin leaves drafts out; install one by name with the `skills` CLI (`--skill <name>`).
 
-1. Clone this repo and edit the skill.
-2. Install it from your local path into a test project:
-   ```sh
-   cd path/to/test-project
-   npx skills add path/to/unlock-pi-skills --skill <skill-name>
-   ```
-   For Claude Code you can also run `claude plugin marketplace add path/to/unlock-pi-skills --scope local` there, then `claude plugin install unlockpi-skills@unlockpi --scope local`.
-3. Open a **fresh** session in the test project and try the prompts the skill should, and shouldn't, fire on.
-4. Repeat steps 1–3 after each change. Installed copies don't update themselves.
+### Then
 
-## Add a skill
+Start a fresh session so the agent loads the skills.
 
-- Put it in `skills/<category>/<skill-name>/`. The folder name must match `name` in the frontmatter.
-- Every skill needs `SKILL.md` with `name` and `description` frontmatter. Without both it won't load.
-- Keep `SKILL.md` focused on the outcome, steps and completion criteria. Move long reference material into `references/`.
-- Add `references/`, `scripts/` or `assets/` only when the skill has a concrete need for them.
-- Use model-invoked skills only for discipline the agent should discover automatically. Use explicit-only skills when you want to choose when the workflow's higher-level judgement begins; `better-readmes` is explicit-only.
-- Add the skill's path to `skills` in `.claude-plugin/plugin.json`, and add it to the table above.
-- Before opening a PR, check that both tools see it:
-  ```sh
-  npx skills add . --list
-  claude plugin validate .
-  ```
+## Skills
 
-This structure takes the useful organizational idea from Matt Pocock's skills—small, composable, category-grouped workflows—while staying installable by both the `skills` CLI and Claude Code.
+### Model-invoked
 
+The agent reaches for these on its own; you can also type them.
+
+- **[police](./skills/engineering/police/SKILL.md)**: The checkpoint before any code change. Reads the issue's place in the UnlockPi pipeline from GitHub, then waves the work through or hands over the next step. [Docs](./docs/engineering/police.md)
+
+### User-invoked
+
+Reachable only when you type them.
+
+- **[better-readmes](./skills/engineering/better-readmes/SKILL.md)**: Write a focused README that fits its place in the repo's document hierarchy. [Docs](./docs/engineering/better-readmes.md)
+
+Drafts live in [`skills/in-progress/`](./skills/in-progress/README.md), outside the plugin.
+
+## The pipeline
+
+Feature: a proposal you write yourself, then grilling, spec, tickets, one ticket per fresh session, and review, with an approval at each gate. Bug and small change: an issue, then the work. `police` holds the map in [`PIPELINE.md`](./skills/engineering/police/PIPELINE.md); the words it uses are in [`GLOSSARY.md`](./GLOSSARY.md).
+
+## Working on these skills
+
+See [`CONTRIBUTING.md`](./CONTRIBUTING.md). The rules for the repo's shape are in [`AGENTS.md`](./AGENTS.md), and the bar for a change is in [`SCOPE.md`](./SCOPE.md).
 
 ## Things we're chasing to solve:
 

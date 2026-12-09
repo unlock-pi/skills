@@ -3,12 +3,19 @@
   "owner": {
     "name": "UnlockPi"
   },
-  "description": "UnlockPi's internal agent skills.",
+  "description": "UnlockPi's internal agent skills, as an installable Claude Code plugin.",
   "plugins": [
     {
       "name": "unlockpi-skills",
       "source": "./",
-      "description": "Internal, reusable agent workflows for UnlockPi engineering."
+      "version": "0.1.0",
+      "description": "UnlockPi's agent skills for engineering: the police checkpoint for the delivery pipeline, and focused READMEs.",
+      "category": "engineering",
+      "keywords": [
+        "engineering",
+        "skills",
+        "pipeline"
+      ]
     }
   ]
 }
